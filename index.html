@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Aspirants Desk — WBP Constable Full Mock Test (85 Marks)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      border-color: #1e3a8a;
+      background-color: #eff6ff;
+    }
+    .option-selected {
+      border-color: #1e3a8a !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 1px #1e3a8a;
+    }
+    .palette-btn {
+      transition: transform 0.1s ease;
+    }
+    .palette-btn:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-[#0f172a] text-white sticky top-0 z-30 shadow-md border-b border-amber-500/30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-amber-500 text-[#0f172a] font-extrabold flex items-center justify-center shrink-0 text-sm">
+          AD
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-bold tracking-wide truncate text-amber-400">THE ASPIRANTS DESK</div>
+          <div class="text-xs text-slate-300 truncate">WBP Constable Full Mock Test • 85 Marks</div>
+        </div>
+      </div>
+
+      <div id="examHeaderControls" class="hidden items-center gap-2 sm:gap-3 shrink-0">
+        <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 font-mono text-sm sm:text-base font-bold text-amber-400">
+          <span>⏱</span>
+          <span id="timerDisplay">60:00</span>
+        </div>
+        <button id="openPaletteMobileBtn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-white">
+          Grid
+        </button>
+        <button id="submitExamTriggerBtn" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0f172a] font-bold text-xs sm:text-sm transition">
+          Submit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: INTRO / INSTRUCTIONS -->
+  <main id="introView" class="flex-1 flex items-center justify-center p-4 py-8">
+    <div class="max-w-3xl w-full bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] p-6 sm:p-8 text-white">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-bold uppercase tracking-wider mb-3">
+          Official WBP Constable Pattern
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          WBP Constable Full Length Mock Test
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-2">
+          একদম আসল পরীক্ষার মতো ৮৫ নম্বরের পূর্ণাঙ্গ মক টেস্ট — টাইমার, নেগেটিভ মার্কিং এবং বিস্তারিত অ্যানালাইসিসসহ।
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-500 font-medium">মোট প্রশ্ন</div>
+            <div class="text-xl font-extrabold text-[#0f172a] mt-0.5">৮৫টি</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-500 font-medium">মোট নম্বর</div>
+            <div class="text-xl font-extrabold text-[#0f172a] mt-0.5">৮৫</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-slate-500 font-medium">সময়সীমা</div>
+            <div class="text-xl font-extrabold text-[#0f172a] mt-0.5">৬০ মিনিট</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-center">
+            <div class="text-xs text-rose-600 font-medium">নেগেটিভ মার্কিং</div>
+            <div class="text-xl font-extrabold text-rose-700 mt-0.5">-0.25</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+          <h2 class="text-sm font-bold text-slate-800 mb-2.5">বিষয়ভিত্তিক নম্বর বিভাজন:</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+            <div class="flex justify-between bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span>১. General Awareness & GK</span>
+              <span class="font-bold text-[#1e3a8a]">২৫ নম্বর</span>
+            </div>
+            <div class="flex justify-between bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span>২. Elementary Mathematics</span>
+              <span class="font-bold text-[#1e3a8a]">২৫ নম্বর</span>
+            </div>
+            <div class="flex justify-between bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span>৩. Reasoning & Logical Analysis</span>
+              <span class="font-bold text-[#1e3a8a]">২৫ নম্বর</span>
+            </div>
+            <div class="flex justify-between bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span>৪. English</span>
+              <span class="font-bold text-[#1e3a8a]">১০ নম্বর</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label for="candidateNameInput" class="block text-sm font-semibold text-slate-700">
+            তোমার নাম লেখো (স্কোরকার্ডের জন্য):
+          </label>
+          <input id="candidateNameInput" type="text" placeholder="যেমন: Deep / Aspirant" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] text-sm sm:text-base" />
+        </div>
+
+        <button id="startExamBtn" type="button" class="w-full py-3.5 rounded-xl bg-[#0f172a] hover:bg-[#1e3a8a] text-amber-400 font-extrabold text-base sm:text-lg shadow-md transition">
+          মক টেস্ট শুরু করুন ➔
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: EXAM INTERFACE -->
+  <main id="examView" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4">
+    <!-- Section Tabs -->
+    <div class="flex flex-wrap gap-2 mb-4" id="sectionTabs"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left: Question Area -->
+      <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span id="qNumberBadge" class="px-3 py-1 rounded-lg bg-[#0f172a] text-amber-400 text-xs sm:text-sm font-bold">
+              Q. 1 / 85
+            </span>
+            <span id="qSectionBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1e3a8a] text-xs font-semibold">
+              GK
+            </span>
+          </div>
+          <div class="text-xs text-slate-500 font-medium">
+            +1.00 | <span class="text-rose-600">-0.25</span>
+          </div>
+        </div>
+
+        <h2 id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-5"></h2>
+
+        <div id="optionsContainer" class="space-y-3 mb-6"></div>
+
+        <!-- Question Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap gap-2">
+            <button id="markReviewBtn" type="button" class="px-3 py-2 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-800 text-xs sm:text-sm font-semibold transition">
+              Mark for Review
+            </button>
+            <button id="clearResponseBtn" type="button" class="px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              Clear
+            </button>
+          </div>
+
+          <div class="flex gap-2 ml-auto">
+            <button id="prevBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              ← Prev
+            </button>
+            <button id="nextBtn" type="button" class="px-4 py-2 rounded-lg bg-[#1e3a8a] hover:bg-[#0f172a] text-white text-xs sm:text-sm font-bold transition">
+              Save & Next →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Question Palette -->
+      <aside id="palettePanel" class="hidden lg:block lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sticky top-20">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-800">Question Palette (1–85)</h3>
+          <button id="closePaletteMobileBtn" type="button" class="lg:hidden text-xs font-bold text-rose-600 px-2 py-1 rounded bg-rose-50">
+            Close ✕
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs mb-3 text-slate-600">
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Answered (<span id="countAnswered">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-purple-500 inline-block"></span> Marked (<span id="countMarked">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Skipped (<span id="countSkipped">0</span>)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Not Visited (<span id="countUnvisited">85</span>)</div>
+        </div>
+
+        <div id="paletteGrid" class="grid grid-cols-7 sm:grid-cols-9 lg:grid-cols-7 gap-1.5 max-h-80 overflow-y-auto p-1"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- VIEW 3: RESULT & ANALYTICS -->
+  <main id="resultView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Top Summary Banner -->
+    <section class="bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] text-white rounded-2xl p-6 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400">The Aspirants Desk • Scorecard</div>
+          <h2 id="resultCandidateName" class="text-2xl sm:text-3xl font-extrabold mt-1">Aspirant</h2>
+          <p id="resultTimeTaken" class="text-sm text-slate-300 mt-1">Time Taken: 00:00</p>
+        </div>
+        <div class="flex items-center gap-4 bg-white/10 backdrop-blur px-5 py-3 rounded-xl border border-white/15">
+          <div class="text-center">
+            <div class="text-xs text-slate-300">Net Score</div>
+            <div id="resNetScore" class="text-2xl sm:text-3xl font-extrabold text-amber-400">0.00 / 85</div>
+          </div>
+          <div class="h-10 w-px bg-white/20"></div>
+          <div class="text-center">
+            <div class="text-xs text-slate-300">Accuracy</div>
+            <div id="resAccuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Metrics Grid -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div class="bg-white rounded-xl p-4 border border-slate-200 text-center shadow-sm">
+        <div class="text-xs text-slate-500 font-medium">Attempted</div>
+        <div id="resAttempted" class="text-xl font-extrabold text-slate-900 mt-1">0</div>
+      </div>
+      <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200 text-center shadow-sm">
+        <div class="text-xs text-emerald-700 font-medium">Correct (+1)</div>
+        <div id="resCorrect" class="text-xl font-extrabold text-emerald-700 mt-1">0</div>
+      </div>
+      <div class="bg-rose-50 rounded-xl p-4 border border-rose-200 text-center shadow-sm">
+        <div class="text-xs text-rose-700 font-medium">Wrong (-0.25)</div>
+        <div id="resWrong" class="text-xl font-extrabold text-rose-700 mt-1">0</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-center shadow-sm">
+        <div class="text-xs text-slate-600 font-medium">Unattempted</div>
+        <div id="resUnattempted" class="text-xl font-extrabold text-slate-700 mt-1">0</div>
+      </div>
+      <div class="bg-amber-50 rounded-xl p-4 border border-amber-200 text-center shadow-sm col-span-2 sm:col-span-1">
+        <div class="text-xs text-amber-800 font-medium">Negative Marks</div>
+        <div id="resNegative" class="text-xl font-extrabold text-amber-800 mt-1">-0.00</div>
+      </div>
+    </section>
+
+    <!-- Subject Breakdown & Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Subject-wise Analysis</h3>
+        <table class="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2 pr-2">Subject</th>
+              <th class="py-2 px-2 text-center">Total</th>
+              <th class="py-2 px-2 text-center text-emerald-700">Correct</th>
+              <th class="py-2 px-2 text-center text-rose-700">Wrong</th>
+              <th class="py-2 pl-2 text-right">Score</th>
+            </tr>
+          </thead>
+          <tbody id="subjectTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Performance Chart</h3>
+        <div class="relative h-64">
+          <canvas id="resultChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Solutions & Answer Key -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Detailed Solutions & Answer Key</h3>
+        <div class="flex flex-wrap gap-2" id="reviewFilters">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0f172a] text-white">All (85)</button>
+          <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Correct</button>
+          <button type="button" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Wrong</button>
+          <button type="button" data-filter="unattempted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Unattempted</button>
+        </div>
+      </div>
+      <div id="solutionsList" class="space-y-4"></div>
+    </section>
+
+    <div class="text-center pb-6">
+      <button id="retakeBtn" type="button" class="px-6 py-3 rounded-xl bg-[#0f172a] hover:bg-[#1e3a8a] text-amber-400 font-bold text-sm sm:text-base shadow transition">
+        আবার মক টেস্ট দিন ↻
+      </button>
+    </div>
+  </main>
+
+  <!-- In-page Submit Confirmation Modal -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">মক টেস্ট সাবমিট করবেন?</h3>
+      <p id="modalSummaryText" class="text-sm text-slate-600 mt-2"></p>
+      <div class="flex justify-end gap-2 mt-6">
+        <button id="cancelSubmitBtn" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+          ফিরে যান
+        </button>
+        <button id="confirmSubmitBtn" type="button" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0f172a] text-sm font-bold">
+          হ্যাঁ, সাবমিট করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { key: 'GK', label: 'GK & Awareness', start: 0, end: 24 },
+      { key: 'Math', label: 'Mathematics', start: 25, end: 49 },
+      { key: 'Reasoning', label: 'Reasoning', start: 50, end: 74 },
+      { key: 'English', label: 'English', start: 75, end: 84 }
+    ];
+
+    const QUESTIONS = [
+      // === 1. GENERAL AWARENESS & GK (1 - 25) ===
+      { sec: 'GK', q: 'ভারতীয় সংবিধানের কোন ধারাকে ড. বি. আর. আম্বেদকর "সংবিধানের হৃদয় ও আত্মা" বলেছেন?', opts: ['ধারা ১৪', 'ধারা ২১', 'ধারা ৩২', 'ধারা ৩৬৮'], ans: 2, exp: 'ধারা ৩২ (সাংবিধানিক প্রতিবিধানের অধিকার)-কে ড. বি. আর. আম্বেদকর সংবিধানের হৃদয় ও আত্মা বলেছেন।' },
+      { sec: 'GK', q: 'পশ্চিমবঙ্গের কোন জেলায় সুন্দরবন অবস্থিত?', opts: ['উত্তর ও দক্ষিণ ২৪ পরগনা', 'পূর্ব মেদিনীপুর', 'হাওড়া', 'নদিয়া'], ans: 0, exp: 'সুন্দরবন মূলত দক্ষিণ ২৪ পরগনা ও উত্তর ২৪ পরগনা জেলার দক্ষিণাংশে বিস্তৃত।' },
+      { sec: 'GK', q: 'পলাশির যুদ্ধ কত সালে সংঘটিত হয়েছিল?', opts: ['১৭৫৭ সালে', '১৭৬৪ সালে', '১৭৬১ সালে', '১৭৭৩ সালে'], ans: 0, exp: '১৭৫৭ সালের ২৩শে জুন সিরাজউদ্দৌলা ও ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানির মধ্যে পলাশির যুদ্ধ হয়।' },
+      { sec: 'GK', q: 'মানবদেহের বৃহত্তম গ্রন্থি কোনটি?', opts: ['অগ্ন্যাশয়', 'যকৃৎ (Liver)', 'থাইরয়েড', 'পিটুইটারি'], ans: 1, exp: 'যকৃৎ বা Liver হলো মানবদেহের বৃহত্তম গ্রন্থি।' },
+      { sec: 'GK', q: 'ভারতের কোন নদী "দক্ষিণ ভারতের গঙ্গা" নামে পরিচিত?', opts: ['কৃষ্ণা', 'কাবেরী', 'গোদাবরী', 'নর্মদা'], ans: 2, exp: 'গোদাবরী নদীকে "দক্ষিণ ভারতের গঙ্গা" বা বৃদ্ধ গঙ্গা বলা হয়।' },
+      { sec: 'GK', q: 'সূর্যের নিকটতম গ্রহ কোনটি?', opts: ['শুক্র', 'মঙ্গল', 'বুধ', 'পৃথিবী'], ans: 2, exp: 'বুধ (Mercury) হলো সৌরজগতের সূর্যের সবচেয়ে কাছের গ্রহ।' },
+      { sec: 'GK', q: 'রক্ত তঞ্চনে (Blood Clotting) সাহায্য করে কোন ভিটামিন?', opts: ['ভিটামিন A', 'ভিটামিন C', 'ভিটামিন D', 'ভিটামিন K'], ans: 3, exp: 'ভিটামিন K রক্ত জমাট বাঁধতে সাহায্য করে।' },
+      { sec: 'GK', q: 'ভারতীয় জাতীয় কংগ্রেসের প্রথম সভাপতি কে ছিলেন?', opts: ['সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়', 'উমেশচন্দ্র বন্দ্যোপাধ্যায়', 'দাদাভাই নওরোজি', 'অ্যালান অক্টাভিয়ান হিউম'], ans: 1, exp: '১৮৮৫ সালে বোম্বে অধিবেশনে উমেশচন্দ্র বন্দ্যোপাধ্যায় প্রথম সভাপতি ছিলেন।' },
+      { sec: 'GK', q: 'ভারতীয় নৌসেনা দিবস (Indian Navy Day) কবে পালিত হয়?', opts: ['১৫ জানুয়ারি', '৮ অক্টোবর', '৪ ডিসেম্বর', '২৬ নভেম্বর'], ans: 2, exp: 'প্রতি বছর ৪ঠা ডিসেম্বর ভারতীয় নৌসেনা দিবস পালিত হয়।' },
+      { sec: 'GK', q: 'পশ্চিমবঙ্গের সর্বোচ্চ শৃঙ্গের নাম কী?', opts: ['ফালুট', 'সান্দাকফু', 'টাইগার হিল', 'ঋষিলা'], ans: 1, exp: 'দার্জিলিং জেলার সান্দাকফু (৩৬৩৬ মিটার) পশ্চিমবঙ্গের সর্বোচ্চ শৃঙ্গ।' },
+      { sec: 'GK', q: 'শব্দের তীব্রতা পরিমাপের একক কী?', opts: ['হার্জ', 'ডেসিবেল', 'ওয়াট', 'জুল'], ans: 1, exp: 'শব্দের তীব্রতা ডেসিবেল (dB) এককে মাপা হয়; কম্পাঙ্ক মাপা হয় হার্জে।' },
+      { sec: 'GK', q: 'কাঁদানে গ্যাসের (Tear Gas) রাসায়নিক নাম কী?', opts: ['মিথেন', 'নাইট্রাস অক্সাইড', 'ক্লোরোপিক্রিন', 'অ্যামোনিয়া'], ans: 2, exp: 'ক্লোরোপিক্রিন (Chloropicrin) কাঁদানে গ্যাস হিসেবে ব্যবহৃত হয়।' },
+      { sec: 'GK', q: 'রাজ্যসভার সদস্যদের কার্যকালের মেয়াদ কত বছর?', opts: ['৪ বছর', '৫ বছর', '৬ বছর', '৭ বছর'], ans: 2, exp: 'রাজ্যসভার সদস্যদের কার্যকাল ৬ বছর, এবং প্রতি ২ বছর অন্তর এক-তৃতীয়াংশ সদস্য অবসর নেন।' },
+      { sec: 'GK', q: 'ভারতের কোন রাজ্যে কাজিরাঙা জাতীয় উদ্যান অবস্থিত?', opts: ['পশ্চিমবঙ্গ', 'আসাম', 'উত্তরাখণ্ড', 'কর্ণাটক'], ans: 1, exp: 'আসামের কাজিরাঙা জাতীয় উদ্যান একশৃঙ্গ গণ্ডারের জন্য বিখ্যাত।' },
+      { sec: 'GK', q: 'কম্পিউটারের মস্তিষ্ক (Brain of Computer) কাকে বলা হয়?', opts: ['RAM', 'Hard Disk', 'CPU', 'Monitor'], ans: 2, exp: 'CPU (Central Processing Unit)-কে কম্পিউটারের মস্তিষ্ক বলা হয়।' },
+      { sec: 'GK', q: 'গৌতম বুদ্ধ কোথায় প্রথম তাঁর ধর্মোপদেশ (ধর্মচক্র প্রবর্তন) দিয়েছিলেন?', opts: ['বুদ্ধগয়া', 'সারনাথ', 'লুম্বিনী', 'কুশীনগর'], ans: 1, exp: 'গৌতম বুদ্ধ সারনাথে তাঁর প্রথম উপদেশ দিয়েছিলেন।' },
+      { sec: 'GK', q: 'আয়তনের দিক থেকে ভারতের বৃহত্তম রাজ্য কোনটি?', opts: ['মধ্যপ্রদেশ', 'মহারাষ্ট্র', 'উত্তরপ্রদেশ', 'রাজস্থান'], ans: 3, exp: 'আয়তনের বিচারে রাজস্থান ভারতের বৃহত্তম রাজ্য।' },
+      { sec: 'GK', q: 'জলপাইগুড়ি শহর কোন নদীর তীরে অবস্থিত?', opts: ['মহানন্দা', 'তিস্তা ও করলা', 'তোর্সা', 'দামোদর'], ans: 1, exp: 'জলপাইগুড়ি শহর তিস্তা ও করলা নদীর তীরে অবস্থিত।' },
+      { sec: 'GK', q: 'নিচের কোনটি একটি অ-ধাতু (Non-metal) যা সাধারণ তাপমাত্রায় তরল থাকে?', opts: ['পারদ', 'ব্রোমিন', 'গ্যালিয়াম', 'আয়োডিন'], ans: 1, exp: 'ব্রোমিন একটি তরল অধাতু, আর পারদ হলো তরল ধাতু।' },
+      { sec: 'GK', q: 'পানিপথের প্রথম যুদ্ধ কাদের মধ্যে হয়েছিল?', opts: ['বাবর ও ইব্রাহিম লোদী', 'আকবর ও হিমু', 'আহমেদ শাহ আবদালী ও মারাঠা', 'হুমায়ুন ও শের শাহ'], ans: 0, exp: '১৫২৬ সালে বাবর ও ইব্রাহিম লোদীর মধ্যে পানিপথের প্রথম যুদ্ধ হয়।' },
+      { sec: 'GK', q: 'ভারতের রিজার্ভ ব্যাঙ্ক (RBI) কত সালে প্রতিষ্ঠিত হয়?', opts: ['১৯৩৫ সালে', '১৯৪৭ সালে', '১৯৪৯ সালে', '১৯৫৫ সালে'], ans: 0, exp: '১৯৩৫ সালের ১লা এপ্রিল RBI প্রতিষ্ঠিত হয় এবং ১৯৪৯ সালে জাতীয়করণ হয়।' },
+      { sec: 'GK', q: 'সন্তোষ ট্রফি কোন খেলার সাথে যুক্ত?', opts: ['ক্রিকেট', 'হকি', 'ফুটবল', 'ব্যাডমিন্টন'], ans: 2, exp: 'সন্তোষ ট্রফি ভারতের একটি ঐতিহ্যবাহী জাতীয় ফুটবল প্রতিযোগিতা।' },
+      { sec: 'GK', q: 'লোকসভার স্পিকার কার কাছে তাঁর পদত্যাগপত্র জমা দেন?', opts: ['রাষ্ট্রপতি', 'প্রধানমন্ত্রী', 'লোকসভার ডেপুটি স্পিকার', 'সুপ্রিম কোর্টের প্রধান বিচারপতি'], ans: 2, exp: 'লোকসভার স্পিকার তাঁর পদত্যাগপত্র ডেপুটি স্পিকারের কাছে জমা দেন।' },
+      { sec: 'GK', q: 'মানুষের লোহিত রক্তকণিকার (RBC) গড় আয়ু কত দিন?', opts: ['২০ দিন', '৬০ দিন', '১২০ দিন', '১৮০ দিন'], ans: 2, exp: 'লোহিত রক্তকণিকার গড় আয়ু প্রায় ১২০ দিন।' },
+      { sec: 'GK', q: '"বিহু" কোন রাজ্যের প্রধান লোকনৃত্য?', opts: ['মণিপুর', 'আসাম', 'ওড়িশা', 'পাঞ্জাব'], ans: 1, exp: 'বিহু আসামের একটি অত্যন্ত জনপ্রিয় লোকনৃত্য ও উৎসব।' },
+
+      // === 2. ELEMENTARY MATHEMATICS (26 - 50) ===
+      { sec: 'Math', q: 'একটি সংখ্যাকে ২০% বাড়িয়ে আবার ২০% কমানো হলো। মোটের ওপর সংখ্যাটির কত শতাংশ পরিবর্তন হলো?', opts: ['কোনো পরিবর্তন নেই', '৪% বৃদ্ধি', '৪% হ্রাস', '২% হ্রাস'], ans: 2, exp: 'x% বৃদ্ধি ও x% হ্রাস হলে সর্বদা (x²/100)% হ্রাস হয়। এখানে (20×20)/100 = 4% হ্রাস।' },
+      { sec: 'Math', q: 'দুটি সংখ্যার অনুপাত ৩ : ৪ এবং তাদের গ.সা.গু (HCF) ৫ হলে, সংখ্যা দুটির ল.সা.গু (LCM) কত?', opts: ['৩০', '৪৫', '৬০', '৭৫'], ans: 2, exp: 'সংখ্যা দুটি হলো 3×5 = 15 এবং 4×5 = 20। এদের ল.সা.গু = 60।' },
+      { sec: 'Math', q: 'A একটি কাজ ১০ দিনে এবং B ওই কাজ ১৫ দিনে করতে পারে। দুজনে একসাথে কাজটি কত দিনে শেষ করবে?', opts: ['৫ দিনে', '৬ দিনে', '৮ দিনে', '১২ দিনে'], ans: 1, exp: 'একত্রে সময় লাগবে = (10 × 15) / (10 + 15) = 150 / 25 = 6 দিন।' },
+      { sec: 'Math', q: 'একটি ট্রেন ৭২ কিমি/ঘণ্টা বেগে চললে, সেটির গতিবেগ মিটার/সেকেন্ড-এ কত হবে?', opts: ['১৫ মি/সে', '২০ মি/সে', '২৫ মি/সে', '৩০ মি/সে'], ans: 1, exp: '৭২ × (৫/১৮) = ২০ মিটার/সেকেন্ড।' },
+      { sec: 'Math', q: 'বার্ষিক ৫% সরল সুদের হারে ৪০০০ টাকার ৩ বছরের সুদ কত হবে?', opts: ['৫০০ টাকা', '৬০০ টাকা', '৭৫০ টাকা', '৮০০ টাকা'], ans: 1, exp: 'SI = (P × R × T) / 100 = (4000 × 5 × 3) / 100 = 600 টাকা।' },
+      { sec: 'Math', q: 'একজন দোকানদার ৫০০ টাকার একটি জিনিস ৬০০ টাকায় বিক্রি করলে শতকরা লাভ কত?', opts: ['১৫%', '২০%', '২৫%', '১০%'], ans: 1, exp: 'লাভ = ১০০ টাকা। শতকরা লাভ = (100 / 500) × 100 = 20%।' },
+      { sec: 'Math', q: '৫টি ক্রমিক বিজোড় সংখ্যার গড় ১৫ হলে, বৃহত্তম সংখ্যাটি কত?', opts: ['১৭', '১৯', '২১', '১৩'], ans: 1, exp: 'মাঝের সংখ্যা ১৫, তাই সংখ্যাগুলো হলো ১১, ১৩, ১৫, ১৭, ১৯। বৃহত্তম সংখ্যা = ১৯।' },
+      { sec: 'Math', q: 'একটি আয়তক্ষেত্রের দৈর্ঘ্য ১২ সেমি এবং প্রস্থ ৫ সেমি হলে, তার কর্ণের দৈর্ঘ্য কত?', opts: ['১৩ সেমি', '১৪ সেমি', '১৫ সেমি', '১৭ সেমি'], ans: 0, exp: 'কর্ণ = √(12² + 5²) = √(144 + 25) = √169 = 13 সেমি।' },
+      { sec: 'Math', q: 'যদি A : B = ২ : ৩ এবং B : C = ৪ : ৫ হয়, তবে A : B : C কত?', opts: ['৮ : ১২ : ১৫', '৬ : ১২ : ১৫', '৮ : ১০ : ১৫', '২ : ৩ : ৫'], ans: 0, exp: 'A:B = 8:12 এবং B:C = 12:15। সুতরাং A:B:C = 8 : 12 : 15।' },
+      { sec: 'Math', q: 'একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে, তার ক্ষেত্রফল কত বর্গসেমি? (π = ২২/৭)', opts: ['১৪৪', '১৫৪', '১৭৬', '৪৪'], ans: 1, exp: 'ক্ষেত্রফল = πr² = (22/7) × 7 × 7 = 154 বর্গসেমি।' },
+      { sec: 'Math', q: 'কোনো আসল ১০ বছরে সরল সুদে দ্বিগুণ হলে, বার্ষিক সুদের হার কত?', opts: ['৫%', '৮%', '১০%', '১২%'], ans: 2, exp: 'সুদ = আসল, তাই R = (100 × 1) / 10 = 10%।' },
+      { sec: 'Math', q: 'একটি সংখ্যার ২৫% হলো ৪০। সংখ্যাটির ৫০% কত হবে?', opts: ['৬০', '৮০', '১০০', '১৬০'], ans: 1, exp: '২৫% = ৪০ হলে, ৫০% (দ্বিগুণ) = ৮০।' },
+      { sec: 'Math', q: 'পিতা ও পুত্রের বর্তমান বয়সের সমষ্টি ৫০ বছর। ৫ বছর আগে তাদের বয়সের সমষ্টি কত ছিল?', opts: ['৪৫ বছর', '৪০ বছর', '৩৫ বছর', '৪২ বছর'], ans: 1, exp: 'দুজনেরই ৫ বছর করে মোট ১০ বছর কমবে। ৫০ - ১০ = ৪০ বছর।' },
+      { sec: 'Math', q: 'সরল করুন: ১৫ + ৫ × ৩ - ১০ ÷ ২ = ?', opts: ['২০', '২৫', '৩০', '৩৫'], ans: 1, exp: 'BODMAS অনুযায়ী: 15 + 15 - 5 = 30 - 5 = 25।' },
+      { sec: 'Math', q: '১৫ জন লোক একটি কাজ ১২ দিনে করলে, ২০ জন লোক ওই কাজ কত দিনে করবে?', opts: ['৮ দিনে', '৯ দিনে', '১০ দিনে', '৬ দিনে'], ans: 1, exp: 'M1×D1 = M2×D2 => 15 × 12 = 20 × D2 => D2 = 180 / 20 = 9 দিন।' },
+      { sec: 'Math', q: 'বার্ষিক ১০% চক্রবৃদ্ধি সুদে ১০০০ টাকার ২ বছরের সুদ-আসল কত হবে?', opts: ['১২০০ টাকা', '১২১০ টাকা', '১২৫০ টাকা', '১৩১০ টাকা'], ans: 1, exp: 'A = 1000 × (11/10) × (11/10) = 1210 টাকা।' },
+      { sec: 'Math', q: '৩০০ মিটার দীর্ঘ একটি ট্রেন একটি টেলিগ্রাফ পোস্টকে ১৫ সেকেন্ডে অতিক্রম করে। ট্রেনটির গতিবেগ কত?', opts: ['৫৪ কিমি/ঘণ্টা', '৬০ কিমি/ঘণ্টা', '৭২ কিমি/ঘণ্টা', '৮০ কিমি/ঘণ্টা'], ans: 2, exp: 'বেগ = 300/15 = 20 মি/সে = 20 × (18/5) = 72 কিমি/ঘণ্টা।' },
+      { sec: 'Math', q: '২০টি পেনের ক্রয়মূল্য ১৬টি পেনের বিক্রয়মূল্যের সমান হলে, শতকরা লাভ কত?', opts: ['২০%', '২৫%', '৩০%', '১৫%'], ans: 1, exp: 'লাভ % = ((20 - 16) / 16) × 100 = (4/16) × 100 = 25%।' },
+      { sec: 'Math', q: '০.২ × ০.০২ × ০.০০২ = ?', opts: ['০.০০০০০৮', '০.০০০০৮', '০.০০০৮', '০.০০৮'], ans: 0, exp: '২×২×২ = ৮ এবং মোট ৬ ঘর আগে দশমিক বসবে: ০.০০০০০৮।' },
+      { sec: 'Math', q: 'একটি ঘনকের প্রতিটি বাহুর দৈর্ঘ্য ৪ সেমি হলে, তার আয়তন কত ঘনসেমি?', opts: ['১৬', '৩২', '৬৪', '৯৬'], ans: 2, exp: 'ঘনকের আয়তন = বাহু³ = 4³ = 64 ঘনসেমি।' },
+      { sec: 'Math', q: 'একটি পরীক্ষায় ৩৬০ নম্বরের মধ্যে ১৮০ পেলে পাশ করা যায়। পাশের শতকরা হার কত?', opts: ['৪০%', '৪৫%', '৫০%', '৬০%'], ans: 2, exp: '(180 / 360) × 100 = 50%।' },
+      { sec: 'Math', q: 'দুটি সংখ্যার যোগফল ৪০ এবং বিয়োগফল ১০ হলে, বড় সংখ্যাটি কত?', opts: ['২০', '২৫', '৩০', '১৫'], ans: 1, exp: 'বড় সংখ্যা = (40 + 10) / 2 = 25।' },
+      { sec: 'Math', q: 'স্থির জলে নৌকার বেগ ১০ কিমি/ঘণ্টা এবং স্রোতের বেগ ২ কিমি/ঘণ্টা। স্রোতের অনুকূলে ৩৬ কিমি যেতে কত সময় লাগবে?', opts: ['২ ঘণ্টা', '৩ ঘণ্টা', '৪ ঘণ্টা', '৪.৫ ঘণ্টা'], ans: 1, exp: 'অনুকূলে বেগ = 10 + 2 = 12 কিমি/ঘণ্টা। সময় = 36 / 12 = 3 ঘণ্টা।' },
+      { sec: 'Math', q: 'কত টাকার ২০% সমান ৩০০ টাকা হবে?', opts: ['১২০০ টাকা', '১৫০০ টাকা', '১৮০০ টাকা', '২০০০ টাকা'], ans: 1, exp: '২০% = ৩০০ হলে, ১০০% = ৩০০ × ৫ = ১৫০০ টাকা।' },
+      { sec: 'Math', q: 'প্রথম ১০টি স্বাভাবিক সংখ্যার গড় কত?', opts: ['৫', '৫.৫', '৬', '৪.৫'], ans: 1, exp: 'প্রথম n স্বাভাবিক সংখ্যার গড় = (n+1)/2 = 11/2 = 5.5।' },
+
+      // === 3. REASONING & LOGICAL ANALYSIS (51 - 75) ===
+      { sec: 'Reasoning', q: 'শূন্যস্থান পূরণ করুন: ৩, ৭, ১৫, ৩১, ৬৩, ?', opts: ['১২৫', '১২৭', '১২৯', '১৩১'], ans: 1, exp: 'প্রতিটি পদ (×২ + ১) নিয়মে বাড়ছে: ৬৩ × ২ + ১ = ১২৭।' },
+      { sec: 'Reasoning', q: 'যদি CAT = ২৪ এবং DOG = ২৬ হয়, তবে BAT = কত?', opts: ['২১', '২৩', '২৫', '২৭'], ans: 1, exp: 'বর্ণের অবস্থান যোগ করে: B(2) + A(1) + T(20) = 23।' },
+      { sec: 'Reasoning', q: 'বেমানান শব্দটি চিহ্নিত করুন:', opts: ['কলকাতা', 'পাটনা', 'রাঁচি', 'দার্জিলিং'], ans: 3, exp: 'কলকাতা, পাটনা, রাঁচি — তিনটিই রাজ্যের রাজধানী; দার্জিলিং একটি জেলা শহর।' },
+      { sec: 'Reasoning', q: 'ভারত : নয়াদিল্লি :: জাপান : ?', opts: ['বেজিং', 'টোকিও', 'সিওল', 'ব্যাংকক'], ans: 1, exp: 'ভারতের রাজধানী নয়াদিল্লি, তেমনই জাপানের রাজধানী টোকিও।' },
+      { sec: 'Reasoning', q: 'অমিত পূর্ব দিকে ১০ মিটার হাঁটার পর বাম দিকে ঘুরে ৫ মিটার হাঁটল। এখন সে কোন দিকে মুখ করে আছে?', opts: ['উত্তর', 'দক্ষিণ', 'পূর্ব', 'পশ্চিম'], ans: 0, exp: 'পূর্ব দিকে মুখ করে বাম দিকে ঘুরলে উত্তর দিক হয়।' },
+      { sec: 'Reasoning', q: 'একটি ছবির দিকে দেখিয়ে রাম বলল, "ইনি আমার বাবার একমাত্র ছেলের স্ত্রী।" মহিলাটি রামের কে হন?', opts: ['বোন', 'মা', 'স্ত্রী', 'বৌদি'], ans: 2, exp: 'রামের বাবার একমাত্র ছেলে মানে রাম নিজেই; তাই মহিলাটি রামের স্ত্রী।' },
+      { sec: 'Reasoning', q: 'ইংরেজি বর্ণমালায় B, D, G, K, ? — প্রশ্নবোধক স্থানে কী বসবে?', opts: ['O', 'P', 'Q', 'N'], ans: 1, exp: 'পার্থক্য +2, +3, +4, +5। K(11) + 5 = 16 (P)।' },
+      { sec: 'Reasoning', q: 'একটি সারিতে রাহুলের স্থান বাম দিক থেকে ১০ম এবং ডান দিক থেকে ১৫তম। সারিতে মোট কতজন আছে?', opts: ['২৩', '২৪', '২৫', '২৬'], ans: 1, exp: 'মোট = 10 + 15 - 1 = 24 জন।' },
+      { sec: 'Reasoning', q: 'যদি "+" মানে "×" এবং "-" মানে "÷" হয়, তবে ১০ + ৫ - ৫ = কত?', opts: ['১০', '২৫', '৫০', '৫'], ans: 0, exp: '10 × 5 ÷ 5 = 50 ÷ 5 = 10।' },
+      { sec: 'Reasoning', q: 'বেমানান সংখ্যাটি খুঁজে বের করুন: ২৭, ৬৪, ১২৫, ১৪৪', opts: ['২৭', '৬৪', '১২৫', '১৪৪'], ans: 3, exp: '২৭ (৩³), ৬৪ (৪³), ১২৫ (৫³) হলো ঘনসংখ্যা; ১৪৪ (১২²) হলো বর্গসংখ্যা।' },
+      { sec: 'Reasoning', q: 'ঘড়িতে যখন ৩টে বাজে, তখন ঘণ্টার কাঁটা ও মিনিটের কাঁটার মধ্যে কোণ কত ডিগ্রি?', opts: ['৬০°', '৯০°', '১২০°', '৪৫°'], ans: 1, exp: '৩টের সময় দুটি কাঁটার মধ্যে ঠিক ৯০° (সমকোণ) তৈরি হয়।' },
+      { sec: 'Reasoning', q: 'যদি PEN-কে QFO লেখা হয়, তবে BOOK-কে কী লেখা হবে?', opts: ['CPPL', 'CPPM', 'DQQL', 'CNNL'], ans: 0, exp: 'প্রতিটি অক্ষর +১ করে এগোবে: B->C, O->P, O->P, K->L (CPPL)।' },
+      { sec: 'Reasoning', q: 'শূন্যস্থান পূরণ করুন: ৪, ৯, ১৬, ২৫, ৩৬, ?', opts: ['৪৫', '৪৯', '৫০', '৬৪'], ans: 1, exp: 'ক্রমিক বর্গসংখ্যা: ২², ৩², ৪², ৫², ৬², ৭² = ৪৯।' },
+      { sec: 'Reasoning', q: 'ডাক্তার : স্টেথোস্কোপ :: ছুতার : ?', opts: ['কলম', 'করাত', 'তুলি', 'মাইক্রোস্কোপ'], ans: 1, exp: 'ডাক্তারের যন্ত্র স্টেথোস্কোপ, ছুতারের যন্ত্র করাত।' },
+      { sec: 'Reasoning', q: 'যদি আজ সোমবার হয়, তবে ৬১ দিন পর কী বার হবে?', opts: ['মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শনিবার'], ans: 3, exp: '৬১ ÷ ৭ করলে ভাগশেষ ৫ থাকে। সোমবার + ৫ দিন = শনিবার।' },
+      { sec: 'Reasoning', q: 'সঠিক ক্রম সাজান: ১. গাছ ২. বীজ ৩. ফল ৪. ফুল', opts: ['২, ১, ৪, ৩', '১, ২, ৩, ৪', '২, ৪, ১, ৩', '৪, ২, ১, ৩'], ans: 0, exp: 'প্রথমে বীজ (২) -> গাছ (১) -> ফুল (৪) -> ফল (৩)।' },
+      { sec: 'Reasoning', q: 'A, B-এর চেয়ে লম্বা, C, A-এর চেয়ে লম্বা, এবং D, C-এর চেয়ে লম্বা। সবচেয়ে লম্বা কে?', opts: ['A', 'B', 'C', 'D'], ans: 3, exp: 'ক্রম: D > C > A > B। সবচেয়ে লম্বা D।' },
+      { sec: 'Reasoning', q: 'একটি আয়নায় ঘড়িতে সময় দেখাচ্ছে ৮:৩০। প্রকৃত সময় কত?', opts: ['৩:৩০', '৪:৩০', '২:৩০', '৩:০০'], ans: 0, exp: '১১:৬০ - ৮:৩০ = ৩:৩০।' },
+      { sec: 'Reasoning', q: 'নিচের কোনটি অন্যদের থেকে আলাদা?', opts: ['তামা', 'লোহা', 'অ্যালুমিনিয়াম', 'কাঠ'], ans: 3, exp: 'তামা, লোহা ও অ্যালুমিনিয়াম ধাতু; কাঠ ধাতু নয়।' },
+      { sec: 'Reasoning', q: '২ : ৮ :: ৩ : ?', opts: ['৯', '১৮', '২৭', '১২'], ans: 2, exp: '২³ = ৮, তেমনই ৩³ = ২৭।' },
+      { sec: 'Reasoning', q: 'যদি "জল"-কে "আগুন", "আগুন"-কে "বাতাস" এবং "বাতাস"-কে "মাটি" বলা হয়, তবে পিপাসা পেলে কী পান করবেন?', opts: ['জল', 'আগুন', 'বাতাস', 'মাটি'], ans: 1, exp: 'আমরা জল পান করি, আর এখানে জলকে "আগুন" বলা হয়েছে।' },
+      { sec: 'Reasoning', q: 'শূন্যস্থান পূরণ করুন: AZ, BY, CX, ?', opts: ['DW', 'EV', 'DX', 'CW'], ans: 0, exp: 'প্রথম অক্ষর +১ (A, B, C, D) এবং দ্বিতীয় অক্ষর -১ (Z, Y, X, W)। উত্তর DW।' },
+      { sec: 'Reasoning', q: 'একটি লুডোর ছক্কায় ৩-এর বিপরীতে ৫ থাকলে এবং ছক্কাটি সাধারণ (Standard Dice) হলে, ১-এর বিপরীতে কী থাকবে?', opts: ['২', '৪', '৬', '৫'], ans: 2, exp: 'Standard Dice-এ বিপরীত তলের যোগফল ৭ হয়, তাই ১-এর বিপরীতে ৬ থাকবে।' },
+      { sec: 'Reasoning', q: 'মৌমাছি : মধু :: রেশমপোকা : ?', opts: ['দুধ', 'রেশম', 'উল', 'তুলো'], ans: 1, exp: 'মৌমাছি থেকে মধু পাওয়া যায়, রেশমপোকা থেকে রেশম।' },
+      { sec: 'Reasoning', q: '১০, ২০, ৩২, ৪৬, ৬২, ?', opts: ['৭৮', '৮০', '৮২', '৮৪'], ans: 1, exp: 'পার্থক্য +10, +12, +14, +16, +18। 62 + 18 = 80।' },
+
+      // === 4. ENGLISH (76 - 85) ===
+      { sec: 'English', q: 'Choose the correct synonym of "ABUNDANT":', opts: ['Scarce', 'Plentiful', 'Rare', 'Empty'], ans: 1, exp: '"Abundant" means existing in large quantities; "Plentiful" is its synonym.' },
+      { sec: 'English', q: 'Choose the correct antonym of "BRAVE":', opts: ['Bold', 'Cowardly', 'Strong', 'Fearless'], ans: 1, exp: 'The opposite of "Brave" is "Cowardly".' },
+      { sec: 'English', q: 'Fill in the blank with the right preposition: He is afraid ___ dogs.', opts: ['from', 'with', 'of', 'by'], ans: 2, exp: '"Afraid" is always followed by the preposition "of".' },
+      { sec: 'English', q: 'One-word substitution: A person who loves mankind is called a ___.', opts: ['Misanthrope', 'Philanthropist', 'Optimist', 'Pessimist'], ans: 1, exp: 'A philanthropist loves and helps mankind.' },
+      { sec: 'English', q: 'Choose the correctly spelt word:', opts: ['Receive', 'Recieve', 'Receeve', 'Recive'], ans: 0, exp: 'The correct spelling is "Receive" (i before e except after c).' },
+      { sec: 'English', q: 'What is the meaning of the idiom "A piece of cake"?', opts: ['A very difficult task', 'A very easy task', 'A sweet dish', 'A costly item'], ans: 1, exp: '"A piece of cake" means something very easy to do.' },
+      { sec: 'English', q: 'Change the voice: "He writes a letter."', opts: ['A letter was written by him.', 'A letter is written by him.', 'A letter is being written by him.', 'A letter has been written by him.'], ans: 1, exp: 'Present Indefinite passive structure: Object + is/am/are + V3 + by + Subject.' },
+      { sec: 'English', q: 'Fill in the blank: Neither Ram nor his friends ___ present yesterday.', opts: ['was', 'were', 'is', 'has'], ans: 1, exp: 'With "Neither...nor", the verb agrees with the nearer subject ("friends" is plural), so "were" is correct.' },
+      { sec: 'English', q: 'Choose the correct antonym of "ANCIENT":', opts: ['Old', 'Modern', 'Antique', 'Past'], ans: 1, exp: 'The opposite of "Ancient" is "Modern".' },
+      { sec: 'English', q: 'Identify the correct sentence:', opts: ['She is senior than me.', 'She is senior to me.', 'She is more senior than me.', 'She is senior from me.'], ans: 1, exp: 'Adjectives ending in "-ior" (senior, junior, superior) take "to", not "than".' }
+    ];
+
+    const state = {
+      view: 'intro',
+      candidateName: 'Aspirant',
+      currentIndex: 0,
+      answers: Array(QUESTIONS.length).fill(null),
+      marked: Array(QUESTIONS.length).fill(false),
+      visited: Array(QUESTIONS.length).fill(false),
+      timeLeft: 3600,
+      timeTaken: 0,
+      timerId: null,
+      reviewFilter: 'all',
+      chartInstance: null
+    };
+
+    const el = {
+      introView: document.getElementById('introView'),
+      examView: document.getElementById('examView'),
+      resultView: document.getElementById('resultView'),
+      examHeaderControls: document.getElementById('examHeaderControls'),
+      candidateNameInput: document.getElementById('candidateNameInput'),
+      startExamBtn: document.getElementById('startExamBtn'),
+      timerDisplay: document.getElementById('timerDisplay'),
+      timerBox: document.getElementById('timerBox'),
+      sectionTabs: document.getElementById('sectionTabs'),
+      qNumberBadge: document.getElementById('qNumberBadge'),
+      qSectionBadge: document.getElementById('qSectionBadge'),
+      questionText: document.getElementById('questionText'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      markReviewBtn: document.getElementById('markReviewBtn'),
+      clearResponseBtn: document.getElementById('clearResponseBtn'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      palettePanel: document.getElementById('palettePanel'),
+      paletteGrid: document.getElementById('paletteGrid'),
+      openPaletteMobileBtn: document.getElementById('openPaletteMobileBtn'),
+      closePaletteMobileBtn: document.getElementById('closePaletteMobileBtn'),
+      countAnswered: document.getElementById('countAnswered'),
+      countMarked: document.getElementById('countMarked'),
+      countSkipped: document.getElementById('countSkipped'),
+      countUnvisited: document.getElementById('countUnvisited'),
+      submitExamTriggerBtn: document.getElementById('submitExamTriggerBtn'),
+      submitModal: document.getElementById('submitModal'),
+      modalSummaryText: document.getElementById('modalSummaryText'),
+      cancelSubmitBtn: document.getElementById('cancelSubmitBtn'),
+      confirmSubmitBtn: document.getElementById('confirmSubmitBtn'),
+      resultCandidateName: document.getElementById('resultCandidateName'),
+      resultTimeTaken: document.getElementById('resultTimeTaken'),
+      resNetScore: document.getElementById('resNetScore'),
+      resAccuracy: document.getElementById('resAccuracy'),
+      resAttempted: document.getElementById('resAttempted'),
+      resCorrect: document.getElementById('resCorrect'),
+      resWrong: document.getElementById('resWrong'),
+      resUnattempted: document.getElementById('resUnattempted'),
+      resNegative: document.getElementById('resNegative'),
+      subjectTableBody: document.getElementById('subjectTableBody'),
+      solutionsList: document.getElementById('solutionsList'),
+      reviewFilters: document.getElementById('reviewFilters'),
+      retakeBtn: document.getElementById('retakeBtn')
+    };
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      el.introView.classList.toggle('hidden', viewName !== 'intro');
+      el.examView.classList.toggle('hidden', viewName !== 'exam');
+      el.resultView.classList.toggle('hidden', viewName !== 'result');
+      el.examHeaderControls.classList.toggle('hidden', viewName !== 'exam');
+      el.examHeaderControls.classList.toggle('flex', viewName === 'exam');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      el.timerDisplay.textContent = formatTime(state.timeLeft);
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        el.timerDisplay.textContent = formatTime(Math.max(0, state.timeLeft));
+        if (state.timeLeft <= 300) {
+          el.timerBox.classList.add('border-rose-500', 'text-rose-400');
+        }
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function renderSectionTabs() {
+      const currentSec = QUESTIONS[state.currentIndex].sec;
+      el.sectionTabs.innerHTML = SECTIONS.map(s => {
+        let answered = 0;
+        const total = s.end - s.start + 1;
+        for (let i = s.start; i <= s.end; i++) {
+          if (state.answers[i] !== null) answered++;
+        }
+        const active = s.key === currentSec;
+        return `<button type="button" data-sec="${s.key}" class="sec-tab-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+          active
+            ? 'bg-[#0f172a] text-amber-400 border-[#0f172a] shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+        }">${s.label} <span class="ml-1 opacity-80">(${answered}/${total})</span></button>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const idx = state.currentIndex;
+      state.visited[idx] = true;
+      const item = QUESTIONS[idx];
+
+      el.qNumberBadge.textContent = `Q. ${idx + 1} / ${QUESTIONS.length}`;
+      el.qSectionBadge.textContent = item.sec;
+      el.questionText.textContent = item.q;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      el.optionsContainer.innerHTML = item.opts.map((opt, oIdx) => {
+        const isSelected = state.answers[idx] === oIdx;
+        return `<button type="button" data-opt="${oIdx}" class="option-card w-full text-left p-3.5 rounded-xl border-2 flex items-center gap-3 ${
+          isSelected ? 'option-selected' : 'border-slate-200 bg-white'
+        }">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+            isSelected ? 'bg-[#1e3a8a] text-white' : 'bg-slate-100 text-slate-700'
+          }">${letters[oIdx]}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800">${opt}</span>
+        </button>`;
+      }).join('');
+
+      el.markReviewBtn.textContent = state.marked[idx] ? 'Unmark Review' : 'Mark for Review';
+      el.prevBtn.disabled = idx === 0;
+      el.prevBtn.classList.toggle('opacity-50', idx === 0);
+      el.nextBtn.textContent = idx === QUESTIONS.length - 1 ? 'Save' : 'Save & Next →';
+
+      renderSectionTabs();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      let answered = 0, marked = 0, skipped = 0, unvisited = 0;
+      el.paletteGrid.innerHTML = QUESTIONS.map((_, i) => {
+        const isAns = state.answers[i] !== null;
+        const isMark = state.marked[i];
+        const isVis = state.visited[i];
+        let cls = 'bg-slate-200 text-slate-700';
+        if (isMark) {
+          cls = 'bg-purple-600 text-white';
+          marked++;
+        } else if (isAns) {
+          cls = 'bg-emerald-500 text-white';
+          answered++;
+        } else if (isVis) {
+          cls = 'bg-amber-400 text-slate-900';
+          skipped++;
+        } else {
+          unvisited++;
+        }
+        const ring = i === state.currentIndex ? 'ring-2 ring-[#0f172a] ring-offset-1' : '';
+        return `<button type="button" data-qidx="${i}" class="palette-btn h-8 rounded-lg text-xs font-bold ${cls} ${ring}">${i + 1}</button>`;
+      }).join('');
+
+      el.countAnswered.textContent = answered;
+      el.countMarked.textContent = marked;
+      el.countSkipped.textContent = skipped;
+      el.countUnvisited.textContent = unvisited;
+    }
+
+    function startExam() {
+      const rawName = el.candidateNameInput.value.trim();
+      state.candidateName = rawName || 'Aspirant';
+      state.currentIndex = 0;
+      state.answers = Array(QUESTIONS.length).fill(null);
+      state.marked = Array(QUESTIONS.length).fill(false);
+      state.visited = Array(QUESTIONS.length).fill(false);
+      state.timeLeft = 3600;
+      state.timeTaken = 0;
+      el.timerBox.classList.remove('border-rose-500', 'text-rose-400');
+      switchView('exam');
+      renderQuestion();
+      startTimer();
+    }
+
+    function submitExam() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      state.timeTaken = 3600 - Math.max(0, state.timeLeft);
+      el.submitModal.classList.add('hidden');
+      renderResults();
+      switchView('result');
+    }
+
+    function renderResults() {
+      let correct = 0, wrong = 0, unattempted = 0;
+      const secStats = {};
+      SECTIONS.forEach(s => {
+        secStats[s.key] = { label: s.label, total: s.end - s.start + 1, correct: 0, wrong: 0, unattempted: 0 };
+      });
+
+      QUESTIONS.forEach((item, i) => {
+        const userAns = state.answers[i];
+        if (userAns === null) {
+          unattempted++;
+          secStats[item.sec].unattempted++;
+        } else if (userAns === item.ans) {
+          correct++;
+          secStats[item.sec].correct++;
+        } else {
+          wrong++;
+          secStats[item.sec].wrong++;
+        }
+      });
+
+      const attempted = correct + wrong;
+      const negMarks = wrong * 0.25;
+      const netScore = correct - negMarks;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : '0.00';
+
+      el.resultCandidateName.textContent = state.candidateName;
+      el.resultTimeTaken.textContent = `Time Taken: ${formatTime(state.timeTaken)} / 60:00`;
+      el.resNetScore.textContent = `${netScore.toFixed(2)} / 85`;
+      el.resAccuracy.textContent = `${accuracy}%`;
+      el.resAttempted.textContent = attempted;
+      el.resCorrect.textContent = correct;
+      el.resWrong.textContent = wrong;
+      el.resUnattempted.textContent = unattempted;
+      el.resNegative.textContent = `-${negMarks.toFixed(2)}`;
+
+      el.subjectTableBody.innerHTML = SECTIONS.map(s => {
+        const st = secStats[s.key];
+        const secScore = (st.correct - st.wrong * 0.25).toFixed(2);
+        return `<tr>
+          <td class="py-2.5 pr-2 font-semibold text-slate-800">${st.label}</td>
+          <td class="py-2.5 px-2 text-center text-slate-600">${st.total}</td>
+          <td class="py-2.5 px-2 text-center font-bold text-emerald-700">${st.correct}</td>
+          <td class="py-2.5 px-2 text-center font-bold text-rose-700">${st.wrong}</td>
+          <td class="py-2.5 pl-2 text-right font-extrabold text-[#0f172a]">${secScore}</td>
+        </tr>`;
+      }).join('');
+
+      const ctx = document.getElementById('resultChart').getContext('2d');
+      if (state.chartInstance) state.chartInstance.destroy();
+      state.chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: SECTIONS.map(s => s.key),
+          datasets: [
+            { label: 'Correct', data: SECTIONS.map(s => secStats[s.key].correct), backgroundColor: '#10b981', borderRadius: 4 },
+            { label: 'Wrong', data: SECTIONS.map(s => secStats[s.key].wrong), backgroundColor: '#ef4444', borderRadius: 4 },
+            { label: 'Skipped', data: SECTIONS.map(s => secStats[s.key].unattempted), backgroundColor: '#cbd5e1', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true }
+          },
+          plugins: {
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+
+      state.reviewFilter = 'all';
+      updateFilterButtons();
+      renderSolutions();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.reviewFilter;
+        btn.className = `filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          active ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+    }
+
+    function renderSolutions() {
+      const letters = ['A', 'B', 'C', 'D'];
+      const filtered = QUESTIONS.map((item, i) => ({ item, i })).filter(({ item, i }) => {
+        const ua = state.answers[i];
+        if (state.reviewFilter === 'correct') return ua === item.ans;
+        if (state.reviewFilter === 'wrong') return ua !== null && ua !== item.ans;
+        if (state.reviewFilter === 'unattempted') return ua === null;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        el.solutionsList.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">এই ক্যাটাগরিতে কোনো প্রশ্ন নেই।</div>`;
+        return;
+      }
+
+      el.solutionsList.innerHTML = filtered.map(({ item, i }) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === item.ans;
+        const isUnattempted = ua === null;
+        const badge = isUnattempted
+          ? '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold">Unattempted</span>'
+          : isCorrect
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">Correct (+1)</span>'
+          : '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-xs font-bold">Wrong (-0.25)</span>';
+
+        return `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#1e3a8a]">Q.${i + 1} (${item.sec})</span>
+            ${badge}
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-900">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm">
+            ${item.opts.map((o, oi) => {
+              let oCls = 'bg-white border-slate-200 text-slate-700';
+              if (oi === item.ans) oCls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold';
+              else if (oi === ua && ua !== item.ans) oCls = 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+              return `<div class="px-3 py-1.5 rounded-lg border ${oCls}">${letters[oi]}) ${o}</div>`;
+            }).join('')}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200">
+            <span class="font-bold text-slate-800">ব্যাখ্যা:</span> ${item.exp}
+          </p>
+        </div>`;
+      }).join('');
+    }
+
+    // Event Listeners
+    el.startExamBtn.addEventListener('click', startExam);
+
+    el.optionsContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-opt]');
+      if (!btn) return;
+      state.answers[state.currentIndex] = Number(btn.dataset.opt);
+      renderQuestion();
+    });
+
+    el.sectionTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-sec]');
+      if (!btn) return;
+      const found = SECTIONS.find(s => s.key === btn.dataset.sec);
+      if (found) {
+        state.currentIndex = found.start;
+        renderQuestion();
+      }
+    });
+
+    el.paletteGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-qidx]');
+      if (!btn) return;
+      state.currentIndex = Number(btn.dataset.qidx);
+      renderQuestion();
+      if (window.innerWidth < 1024) {
+        el.palettePanel.classList.add('hidden');
+      }
+    });
+
+    el.markReviewBtn.addEventListener('click', () => {
+      state.marked[state.currentIndex] = !state.marked[state.currentIndex];
+      renderQuestion();
+    });
+
+    el.clearResponseBtn.addEventListener('click', () => {
+      state.answers[state.currentIndex] = null;
+      renderQuestion();
+    });
+
+    el.prevBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    el.nextBtn.addEventListener('click', () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    el.openPaletteMobileBtn.addEventListener('click', () => {
+      el.palettePanel.classList.remove('hidden');
+      el.palettePanel.classList.add('fixed', 'inset-x-3', 'top-16', 'z-40', 'shadow-2xl');
+    });
+
+    el.closePaletteMobileBtn.addEventListener('click', () => {
+      el.palettePanel.classList.add('hidden');
+      el.palettePanel.classList.remove('fixed', 'inset-x-3', 'top-16', 'z-40', 'shadow-2xl');
+    });
+
+    el.submitExamTriggerBtn.addEventListener('click', () => {
+      const answered = state.answers.filter(a => a !== null).length;
+      const unattempted = QUESTIONS.length - answered;
+      el.modalSummaryText.textContent = `আপনি মোট ${QUESTIONS.length}টি প্রশ্নের মধ্যে ${answered}টি উত্তর দিয়েছেন এবং ${unattempted}টি বাকি আছে।`;
+      el.submitModal.classList.remove('hidden');
+    });
+
+    el.cancelSubmitBtn.addEventListener('click', () => {
+      el.submitModal.classList.add('hidden');
+    });
+
+    el.confirmSubmitBtn.addEventListener('click', submitExam);
+
+    el.reviewFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      state.reviewFilter = btn.dataset.filter;
+      updateFilterButtons();
+      renderSolutions();
+    });
+
+    el.retakeBtn.addEventListener('click', () => {
+      switchView('intro');
+    });
+  </script>
+</body>
+</html>
